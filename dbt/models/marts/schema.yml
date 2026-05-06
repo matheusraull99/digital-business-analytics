@@ -1,0 +1,62 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw data loaded by Python ETL pipeline."
+    tables:
+      - name: fact_subscription
+        columns:
+          - name: subscription_id
+            tests: [unique, not_null]
+          - name: user_id
+            tests: [not_null]
+          - name: monthly_price_usd
+            tests:
+              - not_null
+              - dbt_utils.expression_is_true:
+                  expression: ">= 0"
+          - name: status
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['active', 'churned']
+
+      - name: fact_transaction
+        columns:
+          - name: transaction_id
+            tests: [unique, not_null]
+          - name: status
+            tests:
+              - accepted_values:
+                  values: ['succeeded', 'failed']
+          - name: type
+            tests:
+              - accepted_values:
+                  values: ['charge', 'refund', 'failed_charge']
+
+models:
+  - name: stg_subscriptions
+    description: "Cleaned subscription records with derived state."
+    columns:
+      - name: subscription_id
+        tests: [unique, not_null]
+      - name: lifetime_days
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+  - name: fct_monthly_kpis
+    description: "Monthly KPI snapshot — one row per month."
+    columns:
+      - name: month_start_date
+        tests: [unique, not_null]
+      - name: mrr_usd
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+      - name: active_subscriptions
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
