@@ -20,7 +20,7 @@ from src.analytics import saas_metrics
 @pytest.fixture(scope='module')
 def warehouse_conn():
     """Connect to the real warehouse if available, else skip."""
-    db_path = Path('/home/claude/digital-business-analytics/data/processed/warehouse.db')
+    db_path = Path('./data/processed/warehouse.db')
     if not db_path.exists():
         pytest.skip(f'Warehouse not found at {db_path} — run ETL first.')
     conn = sqlite3.connect(db_path)

@@ -4,8 +4,6 @@ import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
 import seaborn as sns
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -13,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.analytics.saas_metrics import (clv_by_channel, cohort_nrr,
                                          monthly_mrr, mrr_movements)
 
-IMG_DIR = Path('/home/claude/digital-business-analytics/images')
+IMG_DIR = Path('./images')
 IMG_DIR.mkdir(exist_ok=True)
 
 sns.set_style('whitegrid')

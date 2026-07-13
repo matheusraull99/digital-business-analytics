@@ -22,13 +22,13 @@ from __future__ import annotations
 
 import logging
 import sqlite3
-from datetime import datetime, timedelta
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
 
 # ---------- Configuration ----------
-PROJECT_ROOT = Path('/home/claude/digital-business-analytics')
+PROJECT_ROOT = Path('.')
 RAW_DIR = PROJECT_ROOT / 'data' / 'raw'
 PROCESSED_DIR = PROJECT_ROOT / 'data' / 'processed'
 WAREHOUSE_PATH = PROCESSED_DIR / 'warehouse.db'

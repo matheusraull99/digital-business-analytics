@@ -20,12 +20,11 @@ from __future__ import annotations
 
 import sqlite3
 from pathlib import Path
-from typing import Union
 
 import numpy as np
 import pandas as pd
 
-WAREHOUSE_PATH = Path('/home/claude/digital-business-analytics/data/processed/warehouse.db')
+WAREHOUSE_PATH = Path('./data/processed/warehouse.db')
 
 
 # ============================================================

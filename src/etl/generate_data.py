@@ -43,7 +43,7 @@ np.random.seed(42)
 N_USERS = 25_000
 START_DATE = datetime(2023, 1, 1)
 END_DATE = datetime(2024, 12, 31)
-OUTPUT_DIR = Path('/home/claude/digital-business-analytics/data/raw')
+OUTPUT_DIR = Path('./data/raw')
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 PLANS = {

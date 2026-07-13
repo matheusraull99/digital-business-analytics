@@ -29,15 +29,14 @@ import sqlite3
 from pathlib import Path
 
 import joblib
-import numpy as np
 import pandas as pd
 from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.metrics import (average_precision_score, classification_report,
                              roc_auc_score)
 from sklearn.model_selection import train_test_split
 
-WAREHOUSE_PATH = Path('/home/claude/digital-business-analytics/data/processed/warehouse.db')
-MODEL_OUT = Path('/home/claude/digital-business-analytics/data/processed/churn_model.joblib')
+WAREHOUSE_PATH = Path('./data/processed/warehouse.db')
+MODEL_OUT = Path('./data/processed/churn_model.joblib')
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s | %(message)s', datefmt='%H:%M:%S')
 log = logging.getLogger('churn')
